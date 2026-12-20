@@ -1,0 +1,13 @@
+1. 배포확인
+  kubectl get pods -n {{ .Release.NameSpace }} -l app.kubernetes.io/instance={{ .Release.Name }}
+
+2. 접속확인
+{{- if eq .Values.service.type "NodePort" }}
+  http://<노드IP>:{{ .Values.service.nodePort }}/api/version
+{{- else }}
+  kubectl port-forward -n {{ .Release.Namespace }} svc/{{ include "deploy-demo.fullname" . }} 18080:{{ .Values.service.port }}
+  http://localhost:18080/api/version
+{{- end }}
+
+3. 배포된 이미지
+  {{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}
