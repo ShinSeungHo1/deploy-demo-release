@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-demo
+  namespace: demo-dev
+  labels:
+    app: deploy-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: deploy-demo
+  template:
+    metadata:
+      labels:
+        app: deploy-demo
+    spec:
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: deploy-demo
+          image: seunghoshin/deploy-demo:1.0.0
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: deploy-demo-config
+          env:
+            - name: IMAGE_TAG
+              value: "1.0.0"
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: deploy-demo-secret
+                  key: DB_PASSWORD
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: http }
+            periodSeconds: 5
+            failureThreshold: 24
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: http }
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: http }
+            periodSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
