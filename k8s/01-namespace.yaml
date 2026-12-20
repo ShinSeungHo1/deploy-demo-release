@@ -1,0 +1,4 @@
+apiVersion: 1.0.0
+kind: Namespace
+metdata:
+  name: demo-dev
