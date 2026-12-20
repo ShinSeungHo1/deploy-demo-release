@@ -5,4 +5,4 @@ metadata:
   namespace: demo-dev
 data:
   GREETING: "greeting 변경했어요."
-  SPRING_PROFILE_ACTIVE: "dev"
+  SPRING_PROFILES_ACTIVE: "dev"
