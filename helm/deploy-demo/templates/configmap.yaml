@@ -6,4 +6,4 @@ metadata:
     {{- include "deploy-demo.labels" . | nindent 4 }}
 data:
   GREETING: {{ .Values.config.greeting | quote }}
-  SPRING_PROFILE_ACTIVE: {{ .Values.config.springProfilesActive | quote }}
+  SPRING_PROFILES_ACTIVE: {{ .Values.config.springProfilesActive | quote }}
