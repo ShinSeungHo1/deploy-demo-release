@@ -4,5 +4,5 @@ metadata:
   name: deploy-demo-config
   namespace: demo-dev
 data:
-  GREETING: "Hello from demo-dev"
+  GREETING: "greeting 변경했어요."
   SPRING_PROFILE_ACTIVE: "dev"
