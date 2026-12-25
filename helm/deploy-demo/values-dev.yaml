@@ -16,5 +16,5 @@ resources:
     memory: 512Mi
 
 config:
-  greeting: "Hello from demo-dev (helm) -- Test Revision"
+  greeting: "Hello from demo-dev (helm) -- argo cd test"
   springProfilesActive: "dev"
