@@ -16,3 +16,7 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: demo-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
