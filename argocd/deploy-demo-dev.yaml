@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: deploy-demo-dev
+  namespace: argo
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/ShinSeungHo1/deploy-demo-release.git
+    targetRevision: main
+    path: helm/deploy-demo
+    helm:
+      releaseName: deploy-demo
+      valueFiles:
+        - values-dev.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo-dev
