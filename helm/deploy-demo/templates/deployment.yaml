@@ -5,6 +5,7 @@ metadata:
   labels:
     {{- include "deploy-demo.labels" . | nindent 4 }}
 spec:
+  replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
       {{- include "deploy-demo.selectorLabels" . | nindent 6 }}
